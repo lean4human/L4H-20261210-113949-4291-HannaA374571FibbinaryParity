@@ -24,6 +24,30 @@
           "value": "该猜想用下标的二进制数位刻画哪些生成函数系数为奇数。"
         }
       },
+      "review": {
+        "boundary_cases": "The series includes degree zero with a(0) = 1. The parity assertion starts at n = 1. The A003714 membership witness has k > 0.",
+        "correspondence": {
+          "conclusion": "For all such indices, the coefficient is odd if and only if the index has no adjacent 1 bits, equivalently lies in the positive part of A003714.",
+          "correspondence": "The fixed target quantifies over formal series satisfying the same two defining conditions. The pinned generating_equation and generating_unique witness existence and uniqueness of that normalized series.",
+          "definitions": "The ordinary series has a(n) = coeff n A in PowerSeries ℤ. Its no-adjacent-ones predicate is zero bitwise intersection with a one-position right shift.",
+          "hypotheses": "The series has constant coefficient one and satisfies the stated square-substitution identity. Only positive integer coefficient indices are tested.",
+          "reviewer": "site-review-jM6ll7cuORD1mOWqos1oPSSrkahWqTvRS0Yv7KjXyKE",
+          "scope": "Only the first COMMENTS conjecture is formalized. The 26 subsequent coefficient exact-value equivalences have separate coordinates.",
+          "source_statement": "OEIS A374571, first COMMENTS paragraph, with the generating series and equation in FORMULA and the normalization in the recurrence and example."
+        },
+        "dependencies": "The source correspondence uses the archived OEIS entry. The proof citation uses generating_unique, generatingSeries, coeff_mk, Fibbinary and hanna_conjecture at the fixed upstream revision.",
+        "domains": "The coefficient ring is ℤ and the variable is formal. Coefficient indices are natural numbers, and the parity assertion is restricted to the strictly positive ones.",
+        "evidence": {
+          "audit_sha256": "fc5e4574bf8bb0e57f5d060ed55c80e52d558cc86117e44d383cd316d7377fdf",
+          "owner_pull_request": 1,
+          "proposal_sha256": "27b3cc53d59b8e90e4fe56d9c5b2ed47aca178028c7a1e3aa6591d12c84d7f4d"
+        },
+        "nonvacuity": "The pinned generating_equation exhibits the normalized canonical series. The positive index domain contains 1 and all larger natural numbers.",
+        "preparer": "site-publication-381def74e723546ff0d9e185baa8ab4a42fa351e",
+        "reviewer": "site-review-jM6ll7cuORD1mOWqos1oPSSrkahWqTvRS0Yv7KjXyKE",
+        "source_sha256": "ecc1f7327e7fa2cf4c258cb28c58027db6ab5d3f200d1ea891fac4cba9dd1c6e",
+        "target_digest": "ee2d5894873399fdfd1968615b1c020303a0c1836d9f2e8756afcc8d24ac2152"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "381def74e723546ff0d9e185baa8ab4a42fa351e",
         "sha256": "ecc1f7327e7fa2cf4c258cb28c58027db6ab5d3f200d1ea891fac4cba9dd1c6e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ee2d5894873399fdfd1968615b1c020303a0c1836d9f2e8756afcc8d24ac2152"
     }
   }

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer coefficients of the ordinary formal generating series $A(x)=\\sum_{n\\ge 0}a(n)x^n$ determined by",
+      "id": "integer-series",
+      "lean_fragment": "∀ A : PowerSeries ℤ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The constant coefficient $a(0)=1$ is part of the normalization",
+      "id": "constant-term",
+      "lean_fragment": "constantCoeff A = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)=A(x^2)-xA(x^2)^2.",
+      "id": "square-substitution",
+      "lean_fragment": "A = A.subst (X ^ 2) - X * (A.subst (X ^ 2)) ^ 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $n$",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$a(n)$ is odd if and only if the binary expansion of $n$ has no two adjacent $1$ digits.",
+      "id": "parity-equivalence",
+      "lean_fragment": "(Odd (coeff n A) ↔ n &&& (n >>> 1) = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In OEIS notation, the condition on $n$ is that $n=\\mathrm{A003714}(k)$ for some integer $k>0$.",
+      "id": "fibbinary-indexing",
+      "lean_fragment": "n &&& (n >>> 1) = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-381def74e723546ff0d9e185baa8ab4a42fa351e",
+  "reading": {
+    "en": {
+      "contribution": "The registered statement asks for both directions at every positive index for the normalized formal series. A later pinned TrureTuring proof covers that full assertion.",
+      "credit": "Paul D. Hanna is credited with the conjecture in OEIS A374571. July 11, 2024 dates the entry. Seiichi Manyama is credited for the displayed coefficient recurrence, and TrureTuring for the later formal proof.",
+      "motivation": "The normalized integer series has a recursive definition, and the conjecture asks whether the binary digits of an index determine the parity of its coefficient.",
+      "statement": "Let $a(n)$ be the integer coefficients of the ordinary formal generating series $A(x)=\\sum_{n\\ge 0}a(n)x^n$ determined by\n$$\nA(0)=1,\\qquad A(x)=A(x^2)-xA(x^2)^2.\n$$\n\nHanna conjectured that for every positive integer $n$, $a(n)$ is odd if and only if the binary expansion of $n$ has no two adjacent $1$ digits. In OEIS notation, the condition on $n$ is that $n=\\mathrm{A003714}(k)$ for some integer $k>0$.",
+      "title": "Hanna’s Fibbinary Parity Conjecture for OEIS A374571"
+    },
+    "zh": {
+      "contribution": "冻结命题保留每个正下标处的双向等价。TrureTuring 固定版本的后续形式化证明覆盖这一完整命题。",
+      "credit": "OEIS A374571 的原猜想归于 Paul D. Hanna。2024 年 7 月 11 日是条目日期。所引系数递推式署名 Seiichi Manyama，后续形式化证明归于 TrureTuring。",
+      "motivation": "规范化整数形式幂级数的系数由方程确定。猜想询问能否只看下标的二进制数位，就判定其系数的奇偶性。",
+      "statement": "设 $a(n)$ 是普通形式生成函数 $A(x)=\\sum_{n\\ge 0}a(n)x^n$ 的整数系数，其中 $A(x)$ 由下列条件确定。\n$$\nA(0)=1,\\qquad A(x)=A(x^2)-xA(x^2)^2.\n$$\n\nHanna 猜想，对每个正整数 $n$，$a(n)$ 是奇数当且仅当 $n$ 的二进制展开中没有两个相邻的 $1$。用 OEIS 的记号表示，关于 $n$ 的条件等价于存在整数 $k>0$ 使得 $n=\\mathrm{A003714}(k)$。",
+      "title": "Hanna 的 OEIS A374571 系数奇偶性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-113949-4291-HannaA374571FibbinaryParity",
+  "review_scope": {
+    "boundary_cases": "The series includes degree zero with a(0) = 1. The parity assertion starts at n = 1. The A003714 membership witness has k > 0.",
+    "correspondence": {
+      "conclusion": "For all such indices, the coefficient is odd if and only if the index has no adjacent 1 bits, equivalently lies in the positive part of A003714.",
+      "correspondence": "The fixed target quantifies over formal series satisfying the same two defining conditions. The pinned generating_equation and generating_unique witness existence and uniqueness of that normalized series.",
+      "definitions": "The ordinary series has a(n) = coeff n A in PowerSeries ℤ. Its no-adjacent-ones predicate is zero bitwise intersection with a one-position right shift.",
+      "hypotheses": "The series has constant coefficient one and satisfies the stated square-substitution identity. Only positive integer coefficient indices are tested.",
+      "reviewer": "site-review-jM6ll7cuORD1mOWqos1oPSSrkahWqTvRS0Yv7KjXyKE",
+      "scope": "Only the first COMMENTS conjecture is formalized. The 26 subsequent coefficient exact-value equivalences have separate coordinates.",
+      "source_statement": "OEIS A374571, first COMMENTS paragraph, with the generating series and equation in FORMULA and the normalization in the recurrence and example."
+    },
+    "dependencies": "The source correspondence uses the archived OEIS entry. The proof citation uses generating_unique, generatingSeries, coeff_mk, Fibbinary and hanna_conjecture at the fixed upstream revision.",
+    "domains": "The coefficient ring is ℤ and the variable is formal. Coefficient indices are natural numbers, and the parity assertion is restricted to the strictly positive ones.",
+    "nonvacuity": "The pinned generating_equation exhibits the normalized canonical series. The positive index domain contains 1 and all larger natural numbers.",
+    "preparer": "site-publication-381def74e723546ff0d9e185baa8ab4a42fa351e",
+    "reviewer": "site-review-jM6ll7cuORD1mOWqos1oPSSrkahWqTvRS0Yv7KjXyKE",
+    "source_sha256": "ecc1f7327e7fa2cf4c258cb28c58027db6ab5d3f200d1ea891fac4cba9dd1c6e",
+    "target_digest": "ee2d5894873399fdfd1968615b1c020303a0c1836d9f2e8756afcc8d24ac2152"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A374571, first paragraph of COMMENTS. “Conjecture: for n > 0, a(n) is odd iff n = A003714(k) for some k > 0, where A003714 lists Fibbinary numbers whose binary representation contains no two adjacent 1's.”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited with the original OEIS conjecture. At TrureTuring commit 1161e97e2525bf5f234321685d4420c8c52f30a4, generating_equation and generating_unique identify the normalized formal power series, and hanna_conjecture proves both directions of the parity characterization for every positive index.",
+    "revision": "381def74e723546ff0d9e185baa8ab4a42fa351e",
+    "sha256": "ecc1f7327e7fa2cf4c258cb28c58027db6ab5d3f200d1ea891fac4cba9dd1c6e"
+  },
+  "source_digest": "ecc1f7327e7fa2cf4c258cb28c58027db6ab5d3f200d1ea891fac4cba9dd1c6e",
+  "sources": {
+    "README.md": {
+      "sha256": "ecc1f7327e7fa2cf4c258cb28c58027db6ab5d3f200d1ea891fac4cba9dd1c6e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Expand\nimport Mathlib.FieldTheory.Finite.Basic\nimport Mathlib.Data.Nat.Bitwise\n\nopen PowerSeries\n\n/-- The first conjecture in the COMMENTS field of OEIS A374571. -/\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℤ,\n    constantCoeff A = 1 →\n    A = A.subst (X ^ 2) - X * (A.subst (X ^ 2)) ^ 2 →\n    ∀ n : ℕ, 0 < n → (Odd (coeff n A) ↔ n &&& (n >>> 1) = 0)\n",
+    "state": "preparing",
+    "target_digest": "ee2d5894873399fdfd1968615b1c020303a0c1836d9f2e8756afcc8d24ac2152"
+  },
+  "target_id": "proposition"
+}

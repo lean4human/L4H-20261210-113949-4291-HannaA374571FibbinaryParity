@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The coefficient system starts at n = 0, although the parity conjecture explicitly begins at positive n.",
+      "clause": "integer-series",
+      "conclusion": "The coefficient expression in the final equivalence is interpreted in ℤ using the formal power series bound in this clause.",
+      "definitions": "The source coefficient a(n) is the coefficient of degree n of A, represented by coeff n A in the conclusion.",
+      "dependencies": "The equality and coefficient extraction are formal operations in the power series ring, independent of analytic convergence.",
+      "hypotheses": "The domain is PowerSeries ℤ and the two subsequent implications impose precisely the stated normalization and equation.",
+      "nonvacuity": "The canonical generatingSeries is built as mk a and satisfies both defining constraints by generating_equation.",
+      "quantifiers": "A ranges over all integer formal power series before the two defining hypotheses and the subsequent positive-index quantifier.",
+      "scope_and_credit": "OEIS A374571 FORMULA states the ordinary generating series. The integer formal-series interpretation belongs to this frozen target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalization fixes the value at degree zero, while the parity question excludes degree zero by its separate positive-index hypothesis.",
+      "clause": "constant-term",
+      "conclusion": "This premise selects the normalized series for the equivalence at strictly positive degrees, as specified by the separate index hypothesis.",
+      "definitions": "Both A(0) and a(0) denote the coefficient of degree zero, which PowerSeries.constantCoeff extracts in Lean.",
+      "dependencies": "The explicit value one is present in OEIS FORMULA and EXAMPLE and matches the first input premise of generating_unique.",
+      "hypotheses": "The normalization is an independent premise. Substitution of x² leaves the constant term unchanged and the explicitly x-multiplied term contributes zero at degree zero.",
+      "nonvacuity": "The conjunct constantCoeff generatingSeries = 1 of generating_equation supplies a series meeting this premise.",
+      "quantifiers": "The constant-term condition applies to each candidate formal series A and contains no quantifier over positive indices.",
+      "scope_and_credit": "The archived recurrence explicitly giving a(0) = 1 is credited to Seiichi Manyama on February 5, 2026. The example shows the same value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor X makes the second term vanish at degree zero. At positive degrees the equality is a coefficientwise statement.",
+      "clause": "square-substitution",
+      "conclusion": "Under this equation and normalization the target makes the parity assertion, and generating_unique identifies the candidate with the canonical series.",
+      "definitions": "A.subst (X ^ 2) substitutes the square of the formal variable. The outer exponent 2 squares the entire substituted series.",
+      "dependencies": "Substitution at X squared is formal and uses its zero constant coefficient. Multiplication and squaring occur in the same integer series ring.",
+      "hypotheses": "Lean assumes exactly the displayed equality, with the minus sign and the factor X outside the square, as well as the separate normalization.",
+      "nonvacuity": "The second conjunct of the pinned generating_equation is this exact equality on the canonical integer series.",
+      "quantifiers": "The equality is assumed for the whole formal series A before the theorem quantifies over the coefficient index n.",
+      "scope_and_credit": "The defining equation is stated in the OEIS entry name and again in FORMULA (1). It is the shared setup for this conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The boundary n = 0 is excluded and n = 1 is included, as both source and upstream public theorem require.",
+      "clause": "positive-index",
+      "conclusion": "Both directions of the parity equivalence are required at every index in the positive domain, without a finite upper bound.",
+      "definitions": "The index n selects coeff n A in the formal power series and the same n is tested for adjacent binary ones.",
+      "dependencies": "The pinned theorem hanna_conjecture takes n : ℕ with the identical premise 0 < n. No conversion or weakening of that premise is needed.",
+      "hypotheses": "The index hypothesis is strict positivity and is imposed after both series hypotheses. No further restriction on n appears.",
+      "nonvacuity": "The domain contains n = 1, and the pinned existence statement witnesses a series to which the universally quantified assertion applies.",
+      "quantifiers": "The source quantifies over every positive integer n. The Lean natural-number binder with 0 < n represents exactly this domain.",
+      "scope_and_credit": "The positive-index scope comes directly from the first COMMENTS assertion. The nonnegative exponent in the separate exact-value block serves a different role.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-index range starts at one. Its one-bit expansion has no adjacent pair of ones, so the bit test at this first index vanishes.",
+      "clause": "parity-equivalence",
+      "conclusion": "The Lean biconditional asserts odd implies no adjacent ones and no adjacent ones implies odd, matching the source direction in full.",
+      "definitions": "Odd is applied to the integer coefficient and the intersection with the shifted n tests neighboring binary positions.",
+      "dependencies": "generating_unique identifies A with generatingSeries, then coeff_mk and Fibbinary expose the two predicates in hanna_conjecture.",
+      "hypotheses": "The biconditional is conditional on strict positivity and the two defining assumptions on A.",
+      "nonvacuity": "The normalized series exists, and the positive domain contains both n = 1 and n = 3, whose adjacent-one tests differ.",
+      "quantifiers": "For each admissible A and every positive n, the asserted equivalence relates two predicates on the same coefficient index.",
+      "scope_and_credit": "The biconditional is the first OEIS COMMENTS conjecture credited to Hanna. The pinned TrureTuring theorem supplies the later formal proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k > 0 restriction is attached to fibbinary list membership. The k ≥ 0 in the later exact-value conjectures is a scaling exponent.",
+      "clause": "fibbinary-indexing",
+      "conclusion": "The intersection vanishes exactly when there are no adjacent ones, which is the source meaning of membership in the positive fibbinary list.",
+      "definitions": "The source identifies A003714 as the fibbinary list. Bit i of the intersection is set exactly when bits i and i+1 of n are both set.",
+      "dependencies": "The correspondence uses OEIS’s stated characterization of A003714 and the fixed definition of Fibbinary at upstream lines 27–28.",
+      "hypotheses": "Both the coefficient index n and the OEIS list index k are strictly positive, as the source specifies. Lean represents the list condition directly by its bit criterion.",
+      "nonvacuity": "The one-bit positive binary integer 1 satisfies the condition, as the source fibbinary characterization and the Lean test both indicate.",
+      "quantifiers": "The original k is an existential positive A003714 index within the characterization of each universally quantified positive n.",
+      "scope_and_credit": "The notation A003714(k) restates the right side of Hanna’s parity conjecture. The later exact-value conjectures have independent conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "27b3cc53d59b8e90e4fe56d9c5b2ed47aca178028c7a1e3aa6591d12c84d7f4d",
+  "repository": "lean4human/L4H-20261210-113949-4291-HannaA374571FibbinaryParity",
+  "reviewer_operation": "site-review-jM6ll7cuORD1mOWqos1oPSSrkahWqTvRS0Yv7KjXyKE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first COMMENTS paragraph of the pinned OEIS A374571 entry gives a universal positive-index parity biconditional with A003714 membership. Its linked sequence is described in the same sentence by absence of adjacent one bits. The entry name, FORMULA (1), the coefficient recurrence and EXAMPLE give the formal series and its normalization. The six frozen README and Target anchors cover the coefficient domain, constant term, generating identity, index domain, both directions of the conclusion and the fibbinary interpretation. The pinned generating_equation and generating_unique establish that the normalized series exists and is unique, so the universal conditional has the intended canonical-series meaning. The subsequent 26 exact-value equivalences are a separate COMMENTS block and have been recorded independently.",
+  "source_digest": "ecc1f7327e7fa2cf4c258cb28c58027db6ab5d3f200d1ea891fac4cba9dd1c6e",
+  "target_id": "proposition"
+}
